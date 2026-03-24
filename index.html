@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Real Clone UI</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#f5f6fb;
+}
+
+/* CARD */
+.card{
+  width:800px;
+  height:430px;
+  background:#fff;
+  border-radius:20px;
+  display:flex;
+  overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,0.12);
+}
+
+/* LEFT */
+.left{
+  width:50%;
+  background:#f7f8fc;
+  position:relative;
+}
+
+/* CHARACTER BASE */
+.char{
+  position:absolute;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* EYES */
+.eye{
+  width:14px;
+  height:14px;
+  background:#fff;
+  border-radius:50%;
+  margin:2px;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.pupil{
+  width:6px;
+  height:6px;
+  background:#111;
+  border-radius:50%;
+  transition:0.05s;
+}
+
+/* BLINK */
+@keyframes blink{
+  0%,90%,100%{height:14px;}
+  95%{height:2px;}
+}
+
+.eye{
+  animation:blink 4s infinite;
+}
+
+/* SHAPES */
+.orange{
+  width:170px;
+  height:95px;
+  background:#ff7b22;
+  bottom:0;
+  left:30px;
+  border-radius:100px 100px 0 0;
+}
+
+.purple{
+  width:90px;
+  height:200px;
+  background:#6c5cff;
+  left:150px;
+  bottom:60px;
+  border-radius:16px;
+}
+
+.black{
+  width:75px;
+  height:160px;
+  background:#222;
+  left:240px;
+  bottom:50px;
+  border-radius:16px;
+}
+
+.yellow{
+  width:75px;
+  height:120px;
+  background:#ffcc29;
+  left:330px;
+  bottom:25px;
+  border-radius:50px;
+}
+
+/* RIGHT */
+.right{
+  width:50%;
+  padding:45px;
+}
+
+.right h2{
+  font-size:22px;
+}
+
+.right p{
+  font-size:13px;
+  color:#777;
+  margin:10px 0 20px;
+}
+
+.input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.login{
+  background:#111;
+  color:#fff;
+}
+
+.google{
+  background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- LEFT SIDE -->
+  <div class="left">
+
+    <div class="char orange">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <div class="char purple">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <div class="char black">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <div class="char yellow">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="right">
+    <h2>Welcome back!</h2>
+    <p>Please enter your details</p>
+
+    <input class="input" placeholder="Email">
+    <input class="input" placeholder="Password" type="password">
+
+    <button class="btn login">Log in</button>
+    <button class="btn google">Log in with Google</button>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("mousemove",(e)=>{
+  document.querySelectorAll(".eye").forEach(eye=>{
+    const pupil = eye.querySelector(".pupil");
+    const rect = eye.getBoundingClientRect();
+
+    const x = rect.left + rect.width/2;
+    const y = rect.top + rect.height/2;
+
+    const angle = Math.atan2(e.clientY - y, e.clientX - x);
+
+    const moveX = Math.cos(angle)*4;
+    const moveY = Math.sin(angle)*4;
+
+    pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  });
+});
+</script>
+
+</body>
+</html>
